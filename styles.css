@@ -1,0 +1,678 @@
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+body {
+ font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+ background: linear-gradient(180deg, #fafafa 0%, #f5f5f7 100%);
+ min-height: 100vh;
+ color: #1d1d1f;
+}
+
+#app {
+ min-height: 100vh;
+}
+
+/* Header - clean minimal */
+header {
+ background: rgba(255, 255, 255, 0.95);
+ backdrop-filter: blur(20px);
+ -webkit-backdrop-filter: blur(20px);
+ padding: 16px 40px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+ position: sticky;
+ top: 0;
+ z-index: 100;
+}
+
+header h1 {
+ color: #1d1d1f;
+ font-size: 24px;
+ font-weight: 600;
+ letter-spacing: -0.5px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ transition: transform 0.3s ease;
+}
+
+header h1:hover {
+ transform: scale(1.02);
+}
+
+header h1::before {
+ content: "🥪";
+ font-size: 28px;
+ animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+ 0%, 100% { transform: rotate(0deg); }
+ 25% { transform: rotate(-8deg); }
+ 75% { transform: rotate(8deg); }
+}
+
+header button {
+ background: linear-gradient(135deg, #1d1d1f 0%, #333 100%);
+ color: #fff;
+ border: none;
+ padding: 12px 28px;
+ border-radius: 980px;
+ font-size: 14px;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ letter-spacing: 0.3px;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+header button:hover {
+ transform: scale(1.05);
+ box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+ background: linear-gradient(135deg, #333 0%, #1d1d1f 100%);
+}
+
+header button:active {
+ transform: scale(0.98);
+}
+
+/* Main menu grid */
+main {
+ padding: 40px;
+ max-width: 1400px;
+ margin: 0 auto;
+ animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+ from {
+ opacity: 0;
+ transform: translateY(20px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+main h2 {
+ color: #1d1d1f;
+ text-align: center;
+ margin-bottom: 40px;
+ font-size: 32px;
+ font-weight: 600;
+ letter-spacing: -0.5px;
+ position: relative;
+}
+
+main h2::after {
+ content: "";
+ display: block;
+ width: 60px;
+ height: 4px;
+ background: linear-gradient(90deg, #ff6b6b, #feca57);
+ margin: 12px auto 0;
+ border-radius: 2px;
+ animation: expandWidth 1s ease-out;
+}
+
+@keyframes expandWidth {
+ from { width: 0; }
+ to { width: 60px; }
+}
+
+/* Sandwich cards */
+main > div {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 24px;
+}
+
+main > div > div {
+ background: #fff;
+ border-radius: 20px;
+ padding: 28px;
+ text-align: center;
+ cursor: pointer;
+ transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+ border: 1px solid rgba(0,0,0,0.04);
+ position: relative;
+ overflow: hidden;
+}
+
+main > div > div::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 4px;
+ background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+ transform: scaleX(0);
+ transition: transform 0.5s ease;
+ border-radius: 20px 20px 0 0;
+}
+
+main > div > div:hover::before {
+ transform: scaleX(1);
+}
+
+main > div > div:hover {
+ transform: translateY(-12px);
+ box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+ border-color: rgba(0,0,0,0.08);
+}
+
+main > div > div img {
+ width: 140px;
+ height: 140px;
+ object-fit: contain;
+ margin-bottom: 16px;
+ filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+ transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+main > div > div:hover img {
+ transform: scale(1.15) rotate(3deg);
+ filter: drop-shadow(0 12
+
+px 24px rgba(0,0,0,0.15));
+}
+
+main > div > div h3 {
+ color: #1d1d1f;
+ font-size: 18px;
+ margin: 12px 0 8px;
+ font-weight: 600;
+ transition: color 0.3s ease;
+}
+
+main > div > div:hover h3 {
+ color: #ff6b6b;
+}
+
+main > div > div p {
+ color: #86868b;
+ font-size: 13px;
+ margin: 4px 0;
+ line-height: 1.5;
+}
+
+main > div > div p:last-of-type {
+ color: #1d1d1f;
+ font-size: 20px;
+ font-weight: 600;
+ margin-top: 16px;
+ background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+ padding: 10px 24px;
+ border-radius: 980px;
+ display: inline-block;
+ transition: all 0.4s ease;
+}
+
+main > div > div:hover p:last-of-type {
+ background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+ color: #fff;
+ transform: scale(1.05);
+}
+
+
+main > div[style="max-width: 600px"] {
+ background: #fff;
+ border-radius: 24px;
+ overflow: hidden;
+ box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+ animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+ from {
+ opacity: 0;
+ transform: translateY(60px) scale(0.95);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0) scale(1);
+ }
+}
+
+
+main > div[style="max-width: 600px"] > div:first-child {
+ background: linear-gradient(135deg, #fff 0%, #f5f5f7 100%) !important;
+ padding: 24px 28px !important;
+ border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+main > div[style*="max-width: 600px"] > div:first-child h2 {
+ color: #1d1d1f !important;
+ font-size: 22px !important;
+ font-weight: 600 !important;
+ letter-spacing: -0.3px !important;
+}
+
+main > div[style*="max-width: 600px"] > div:first-child p {
+ color: #86868b !important;
+ font-size: 13px !important;
+}
+
+main > div[style*="max-width: 600px"] > div:first-child button {
+ background: #f5f5f7 !important;
+ color: #1d1d1f !important;
+ width: 40px !important;
+ height: 40px !important;
+ border-radius: 50% !important;
+ font-size: 24px !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ border: none !important;
+ transition: all 0.3s ease !important;
+}
+
+main > div[style*="max-width: 600px"] > div:first-child button:hover {
+ background: #ff6b6b !important;
+ color: #fff !important;
+ transform: rotate(90deg);
+}
+
+
+main > div[style="max-width: 600px"] > div > div[style*="display: flex; padding: 15px"] {
+ background: #fafafa !important;
+ border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+ padding: 16px 20px !important;
+}
+
+
+main > div[style="max-width: 600px"] > div > div[style*="padding: 0 20px"] h3 {
+ color: #1d1d1f;
+ font-size: 20px;
+ font-weight: 600;
+ letter-spacing: -0.3px;
+ padding-bottom: 12px;
+ margin-bottom: 20px;
+ position: relative;
+}
+
+main > div[style*="max-width: 600px"] > div > div[style*="padding: 0 20px"] h3::after {
+ content: "";
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ width: 40px;
+ height: 3px;
+ background: linear-gradient(90deg, #ff6b6b, #feca57);
+ border-radius: 2px;
+}
+
+
+main > div[style="max-width: 600px"] label {
+ border-radius: 16px !important;
+ padding: 18px 22px !important;
+ margin-bottom: 12px !important;
+ border: 2px solid #f5f5f7 !important;
+ transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+ background: #fafafa !important;
+ cursor: pointer;
+ position: relative;
+ overflow: hidden;
+}
+
+main > div[style*="max-width: 600px"] label::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: linear-gradient(135deg, #ff6b6b, #feca57);
+ opacity: 0;
+ transition: opacity 0.3s ease;
+ z-index: 0;
+}
+
+main > div[style*="max-width: 600px"] label:hover {
+ border-color: #e0e0e0 !important;
+ background: #fff !important;
+ transform: translateX(4px);
+ box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+main > div[style*="max-width: 600px"] label input
+{
+ accent-color: #ff6b6b;
+ transform: scale(1.2);
+ margin-right: 12px;
+ position: relative;
+ z-index: 1;
+}
+
+
+main > div[style="max-width: 600px"] label[style*="border: 2px solid #3498db"],
+main > div[style*="max-width: 600px"] label[style*="border-color: rgb(52, 152, 219)"] {
+ border-color: #ff6b6b !important;
+ background: linear-gradient(135deg, rgba(255,107,107,0.08) 0%, rgba(254,202,87,0.08) 100%) !important;
+}
+
+
+main > div[style="max-width: 600px"] > div:last-child {
+ background: #fafafa !important;
+ border-top: 1px solid rgba(0,0,0,0.04) !important;
+ padding: 24px 28px !important;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button {
+ border-radius: 980px !important;
+ font-weight: 600 !important;
+ letter-spacing: 0.3px !important;
+ border: none !important;
+ transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+ position: relative;
+ overflow: hidden;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button::after {
+ content: "";
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ width: 0;
+ height: 0;
+ background: rgba(255,255,255,0.3);
+ border-radius: 50%;
+ transform: translate(-50%, -50%);
+ transition: all 0.5s ease;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button:active::after {
+ width: 200px;
+ height: 200px;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button:first-child {
+ background: #e8e8ed !important;
+ color: #1d1d1f !important;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button:first-child:hover {
+ background: #d1d1d6 !important;
+ transform: scale(1.03);
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button:last-child {
+ background: linear-gradient(135deg, #1d1d1f 0%, #333 100%) !important;
+ color: #fff !important;
+ box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child button:last-child:hover {
+ transform: scale(1.05) !important;
+ box-shadow: 0 8px 30px rgba(0,0,0,0.25) !important;
+}
+
+
+main > div[style="max-width: 600px"] > div:last-child span {
+ font-weight: 600 !important;
+ color: #1d1d1f !important;
+ font-size: 20px !important;
+ position: relative;
+}
+
+main > div[style*="max-width: 600px"] > div:last-child span::before {
+ content: "💰 ";
+}
+
+.cart-container {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: rgba(0,0,0,0.4);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 1000;
+ backdrop-filter: blur(8px);
+ -webkit-backdrop-filter: blur(8px);
+ animation: fadeInOverlay 0.3s ease;
+}
+
+@keyframes fadeInOverlay {
+ from { opacity: 0; }
+ to { opacity: 1; }
+}
+
+.cart-container > div {
+ background: #fff;
+ border-radius: 24px;
+ width: 90%;
+ max-width: 480px;
+ max-height: 80vh;
+ overflow: hidden;
+ box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+ animation: slideUpBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUpBounce {
+ 0% {
+ opacity: 0;
+ transform: translateY(80px) scale(0.9);
+ }
+ 60% {
+ transform: translateY(-10px) scale(1.02);
+ }
+ 100% {
+ opacity: 1;
+ transform: translateY(0) scale(1);
+ }
+}
+
+.cart-container > div > div:first-child {
+ background: linear-gradient(135deg, #1d1d1f 0%, #333 100%) !important;
+ padding: 24px 28px !important;
+}
+
+.cart-container h2 {
+ color: #fff !important;
+ font-size: 22px !important;
+ font-weight: 600 !important;
+ letter-spacing: -0.3px !important;
+}
+
+.cart-container > div > div:first-child button {
+ background: rgba(255,255,255,0.15) !important;
+ color: #fff !important;
+ width: 40px !important;
+ height: 40px !important;
+ border-radius: 50% !important;
+ border: none !important;
+ transition: all 0.3s ease !important;
+}
+
+.cart-container > div > div:first-child button:hover {
+ background: #ff6b6b !important;
+ transform:
+rotate(90deg);
+}
+
+.cart-container > div > div:nth-child(2) {
+ padding: 24px !important;
+ max-height: 50vh;
+ overflow-y: auto;
+ background: #fafafa;
+}
+
+.cart-container > div > div:nth-child(2) > div {
+ padding: 16px !important;
+ border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+ margin-bottom: 12px !important;
+ background: #fff;
+ border-radius: 16px;
+ transition: all 0.3s ease;
+}
+
+.cart-container > div > div:nth-child(2) > div:hover {
+ transform: translateX(4px);
+ box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.cart-container > div > div:nth-child(2) img {
+ border-radius: 12px;
+ background: #fafafa;
+ padding: 8px;
+ transition: transform 0.3s ease;
+}
+
+.cart-container > div > div:nth-child(2) > div:hover img {
+ transform: scale(1.1) rotate(5deg);
+}
+
+.cart-container button[style*="#e74c3c"] {
+ background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%) !important;
+ border-radius: 980px !important;
+ padding: 8px 18px !important;
+ font-size: 12px !important;
+ font-weight: 500 !important;
+ letter-spacing: 0.3px !important;
+ border: none !important;
+ transition: all 0.3s ease !important;
+}
+
+.cart-container button[style*="#e74c3c"]:hover {
+ transform: scale(1.08);
+ box-shadow: 0 4px 12px rgba(255,107,107,0.4) !important;
+}
+
+
+.cart-container > div > div:last-child {
+ background: #fff !important;
+ border-top: 1px solid rgba(0,0,0,0.04) !important;
+ padding: 24px 28px !important;
+}
+
+.cart-container > div > div:last-child strong {
+ color: #1d1d1f !important;
+ font-size: 22px !important;
+ font-weight: 600 !important;
+}
+
+.cart-container > div > div:last-child button {
+ background: linear-gradient(135deg, #1d1d1f 0%, #333 100%) !important;
+ color: #fff !important;
+ border: none !important;
+ border-radius: 980px !important;
+ padding: 16px 32px !important;
+ font-size: 15px !important;
+ font-weight: 600 !important;
+ letter-spacing: 0.3px !important;
+ box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+ transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.cart-container > div > div:last-child button:hover {
+ transform: scale(1.08);
+ box-shadow: 0 8px 30px rgba(0,0,0,0.25) !important;
+}
+
+
+.cart-container p {
+ color: #86868b;
+ font-size: 16px;
+ text-align: center;
+ padding: 40px 20px;
+}
+
+.cart-container p::before {
+ content: "🛒";
+ display: block;
+ font-size: 48px;
+ margin-bottom: 16px;
+ opacity: 0.5;
+ animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-10px); }
+}
+
+
+::-webkit-scrollbar {
+ width: 6px;
+}
+
+::-webkit-scrollbar-track {
+ background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+ background: #d1d1d6;
+ border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+ background: #ff6b6b;
+}
+
+
+@media (max-width: 768px) {
+ header {
+ padding: 12px 20px;
+ }
+ 
+ header h1 {
+ font-size: 18px;
+ }
+ 
+ header button {
+ padding: 10px 20px;
+ font-size: 13px;
+ }
+ 
+ main {
+ padding: 24px 16px;
+ }
+ 
+ main h2 {
+ font-size: 24px;
+ margin-bottom: 24px;
+ }
+ 
+ main > div > div {
+ padding: 20px;
+ }
+ 
+ main > div > div img {
+ width: 110px;
+ height: 110px;
+ }
+}
+
+
+img {
+ animation: imageLoad 0.5s ease-out;
+}
+
+@keyframes imageLoad {
+ from {
+ opacity: 0;
+ transform: scale(0.9);
+ }
+ to {
+ opacity: 1;
+ transform: scale(1);
+ }
+}
+
+
+@keyframes pulse {
+ 0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4); }
+ 70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+ 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+}
